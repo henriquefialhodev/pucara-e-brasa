@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource-variable/noto-serif-display/standard.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  --breakpoint-lg: 60rem;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-night: #0b0908;
+  --color-coal: #14110f;
+  --color-clay: #e2bd9c;
+  --color-ash: #f3ece2;
+  --color-smoke: #b9aca0;
+  --color-ember: #ef6a2e;
+  --color-ember-bright: #ff8248;
+  --color-error: #ff9a6b;
+
+  --font-display: "Noto Serif Display Variable", Georgia, serif;
+  --font-display--font-variation-settings: "wdth" 62.5;
+  --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+
+  --text-help: 0.9375rem;
+  --text-help--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-button: 1.0625rem;
+  --text-button--line-height: 1;
+  --text-base: 1.1875rem;
+  --text-base--line-height: 1.55;
+  --text-dish: 1.25rem;
+  --text-dish--line-height: 1.3;
+  --text-lead: clamp(1.1875rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-card: 2rem;
+  --text-card--line-height: 1.1;
+  --text-line: clamp(1.625rem, 2.6vw, 2.375rem);
+  --text-line--line-height: 1.1;
+  --text-group: 2.375rem;
+  --text-group--line-height: 1.1;
+  --text-footer: 2.75rem;
+  --text-footer--line-height: 0.96;
+  --text-caption: clamp(2.25rem, 3.4vw, 3.125rem);
+  --text-caption--line-height: 1.02;
+  --text-notice: clamp(2.625rem, 4.6vw, 4.125rem);
+  --text-notice--line-height: 1;
+  --text-section: clamp(3.875rem, 8vw, 7.25rem);
+  --text-section--line-height: 0.96;
+  --text-fire: clamp(5.25rem, 15vw, 14.375rem);
+  --text-fire--line-height: 0.96;
+  --text-hero: min(17.4vw, 9.375rem);
+  --text-hero--line-height: 0.94;
+  --text-hero-wide: min(9vw, 8.25rem);
+  --text-hero-wide--line-height: 0.94;
+
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --spacing-section: clamp(4rem, 9vw, 8.5rem);
+  --container-page: 90rem;
+  --radius-control: 0.1875rem;
+  --radius-panel: 0.25rem;
+
+  --ease-fire: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-strip: strip 60s linear infinite;
+
+  @keyframes strip {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-ash);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+}
