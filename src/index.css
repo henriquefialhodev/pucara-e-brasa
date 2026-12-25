@@ -78,6 +78,11 @@
 @layer base {
   html {
     color-scheme: dark;
+
+    /* Keeps the focused element above the booking bar on small screens. */
+    @media (width < 60rem) {
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
   }
 
   body {
@@ -86,6 +91,10 @@
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
+
+    /* Keeps the page out of the notch when the phone is on its side. */
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
   }
 
   :focus-visible {
@@ -120,6 +129,13 @@
     var(--spacing-gutter),
     calc((100% - 90rem) / 2 + 4rem)
   );
+}
+
+@utility select-arrow {
+  background-image: url("./assets/images/chevron.svg");
+  background-position: right 0.625rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
 }
 
 @utility scrollbar-none {
