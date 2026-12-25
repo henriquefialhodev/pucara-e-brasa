@@ -87,4 +87,41 @@
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
   }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ash);
+    outline-offset: 3px;
+  }
+}
+
+@custom-variant can-hover {
+  @media (hover: hover) {
+    @slot;
+  }
+}
+
+@utility title {
+  color: var(--color-clay);
+  font-family: var(--font-display);
+  font-variation-settings: var(--font-display--font-variation-settings);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Lines up the first photo of the carousel with the text of the page. */
+@utility px-page-edge {
+  padding-inline: max(var(--spacing-gutter), calc((100% - 90rem) / 2 + 4rem));
+}
+
+@utility scroll-px-page-edge {
+  scroll-padding-inline: max(
+    var(--spacing-gutter),
+    calc((100% - 90rem) / 2 + 4rem)
+  );
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
 }
