@@ -5,6 +5,7 @@ const files = import.meta.glob<string>("../assets/images/*.{avif,jpg}", {
 });
 
 const dish = { widths: [480, 800, 1200], width: 1200, height: 1600 };
+const fire = { widths: [768, 1280, 1920], width: 1920, height: 1878 };
 
 const photos = {
   hero: { widths: [768, 1280, 1920], width: 1920, height: 855 },
@@ -14,6 +15,9 @@ const photos = {
   octopus: dish,
   pork: dish,
   "apple-tart": dish,
+  "pot-over-fire": fire,
+  "grill-flames": fire,
+  "dining-room": { widths: [768, 1280, 1920], width: 1920, height: 1440 },
 };
 
 export type PhotoName = keyof typeof photos;

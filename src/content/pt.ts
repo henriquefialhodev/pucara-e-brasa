@@ -80,4 +80,84 @@ export const pt: Content = {
       appleTart,
     ],
   },
+  twoFires: {
+    label: "Os dois lumes",
+    slow: "Devagar",
+    fast: "Depressa",
+    clayPot: {
+      title: "Púcara",
+      text: "O frango passa a manhã no barro, com presunto, cebolinhas e vinho do Porto.",
+      photoAlt: "Panela ao lume, com as chamas a subir pelos lados",
+    },
+    grill: {
+      title: "Brasa",
+      text: "A costeleta vai ao carvão bem quente e descansa na tábua antes de ser cortada.",
+      photoAlt: "Carne numa grelha, rodeada de chamas e fumo",
+    },
+  },
+  menu: {
+    title: "Ementa",
+    groups: [
+      {
+        title: "Para começar",
+        dishes: [
+          {
+            name: "Morcela de arroz grelhada",
+            description: "Com laranja e pão torrado.",
+            price: 5,
+          },
+          porkWithPepper,
+          {
+            name: "Queijo com doce de maçã",
+            description: "Queijo curado e doce de maçã de Alcobaça.",
+            price: 6,
+          },
+        ],
+      },
+      {
+        title: "Da púcara",
+        dishes: [
+          clayPotChicken,
+          {
+            name: "Borrego no barro",
+            description: "Com alecrim, alho e batata nova.",
+            price: 18,
+          },
+          {
+            name: "Bacalhau no barro",
+            description: "Azeite, alho e batata a murro.",
+            price: 17,
+          },
+        ],
+      },
+      {
+        title: "Da brasa",
+        dishes: [
+          beefRibChop,
+          grilledOctopus,
+          {
+            name: "Cogumelos na brasa",
+            description: "Com migas de broa e couve. Vegetariano.",
+            price: 13,
+          },
+        ],
+      },
+      {
+        title: "Para acabar",
+        dishes: [
+          appleTart,
+          {
+            name: "Leite-creme",
+            description: "Queimado na hora.",
+            price: 4,
+          },
+        ],
+      },
+    ],
+  },
+  house: {
+    title: "A casa",
+    text: "Mesas de madeira, velas acesas e a grelha à vista de quem entra. Venha a dois ou traga a família inteira.",
+    photoAlt: "Mesa posta junto à janela, com velas acesas ao fundo",
+  },
 };
