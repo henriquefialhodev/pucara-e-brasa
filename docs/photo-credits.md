@@ -23,7 +23,7 @@ All photos are from Unsplash, under the [Unsplash License](https://unsplash.com/
 
 ## Direct image addresses
 
-Add `?w=2400&q=85&fm=jpg` to each one.
+Add `?w=3600&q=85&fm=jpg` to each one.
 
 | File | Address |
 | --- | --- |

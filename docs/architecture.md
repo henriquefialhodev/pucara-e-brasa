@@ -159,7 +159,7 @@ Nothing is sent or stored. The values live in memory until the page closes.
 
 - Keep the downloaded originals out of the repository. Only web versions go in `src/assets/images/`.
 - Each photo has an AVIF version and a JPEG fallback, inside `picture`, through the `photo.tsx` component.
-- Widths: 768, 1280 and 1920 for the hero and the dining room. 480, 800 and 1200 for the others.
+- Widths: 768, 1280 and 1920 for the hero, the dining room and the two fires. 480, 800 and 1200 for the others.
 - The hero has a separate portrait crop for phones, chosen with `media` in `picture`.
 - `embers-background` is already dark, warm and blurred in the file. A blur made by the browser is slow on phones.
 - `width` and `height` are always set, so the page does not jump while loading.
