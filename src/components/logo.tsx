@@ -22,8 +22,9 @@ export function Logo() {
         />
       </svg>
       <svg
-        className="h-5 w-auto shrink-0 lg:h-7"
+        className="h-5 min-w-0 lg:h-7"
         viewBox="0 -4 744 105"
+        preserveAspectRatio="xMinYMid"
         role="img"
         aria-label="Púcara e Brasa"
       >
