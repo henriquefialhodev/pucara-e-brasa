@@ -1,6 +1,6 @@
 import type { PhotoName } from "../components/photo";
 
-export type DishPhoto = {
+export type ContentPhoto = {
   name: PhotoName;
   alt: string;
 };
@@ -11,7 +11,7 @@ export type Dish = {
   price: number;
 };
 
-export type HouseDish = Dish & { photo: DishPhoto };
+export type HouseDish = Dish & { photo: ContentPhoto };
 
 export type Fire = {
   title: string;
@@ -62,5 +62,41 @@ export type Content = {
     title: string;
     text: string;
     photoAlt: string;
+  };
+  booking: {
+    title: string;
+    photoTitle: string;
+    photoText: string;
+    photoAlt: string;
+  };
+  bookingForm: {
+    day: { label: string; help: string };
+    time: { label: string; lunch: string; dinner: string };
+    people: { label: string; options: string[] };
+    seating: { label: string; options: string[] };
+    name: { label: string; example: string };
+    phone: { label: string; example: string };
+    requests: { label: string; example: string };
+    submit: string;
+    note: string;
+  };
+  photoStrip: {
+    label: string;
+    photos: ContentPhoto[];
+  };
+  footer: {
+    navigationLabel: string;
+    logoAlt: string;
+    title: string;
+    location: string;
+    map: string;
+    hours: string[];
+    sentence: string;
+    copyright: string;
+    credit: string;
+  };
+  bookingBar: {
+    book: string;
+    seeMenu: string;
   };
 };

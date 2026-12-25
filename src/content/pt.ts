@@ -160,4 +160,72 @@ export const pt: Content = {
     text: "Mesas de madeira, velas acesas e a grelha à vista de quem entra. Venha a dois ou traga a família inteira.",
     photoAlt: "Mesa posta junto à janela, com velas acesas ao fundo",
   },
+  booking: {
+    title: "Guarde a sua mesa",
+    photoTitle: "Uma noite sem pressa, à luz da brasa",
+    photoText:
+      "Grupos grandes são bem-vindos. Diga-nos quantos são nos pedidos.",
+    photoAlt: "Mesa comprida posta à luz das velas",
+  },
+  bookingForm: {
+    day: { label: "Dia", help: "Fechado à segunda" },
+    time: { label: "Hora", lunch: "Almoço", dinner: "Jantar" },
+    people: {
+      label: "Pessoas",
+      options: [
+        "1 pessoa",
+        "2 pessoas",
+        "3 pessoas",
+        "4 pessoas",
+        "5 pessoas",
+        "6 pessoas",
+        "7 pessoas",
+        "8 pessoas",
+        "Mais de 8",
+      ],
+    },
+    seating: {
+      label: "Onde quer ficar",
+      options: ["Tanto faz", "Perto da grelha", "Junto à janela"],
+    },
+    name: { label: "Nome", example: "Ex.: Marta Sousa" },
+    phone: { label: "Telemóvel", example: "9 algarismos" },
+    requests: {
+      label: "Alergias ou pedidos (opcional)",
+      example: "Alergias, aniversários, grupos grandes…",
+    },
+    submit: "Pedir mesa",
+    note: "Este restaurante é fictício. Nada do que escrever aqui é enviado.",
+  },
+  photoStrip: {
+    label: "Fotografias da cozinha",
+    photos: [
+      { name: "mackerel", alt: "Cavalas a grelhar sobre as brasas" },
+      { name: "wine", alt: "Vinho tinto a rodar no copo" },
+      { name: "bread", alt: "Pão cortado às fatias" },
+      { name: "potatoes", alt: "Batatas assadas com alecrim" },
+      { name: "embers", alt: "Carvão em brasa" },
+      { name: "garlic", alt: "Cabeças de alho sobre a madeira" },
+    ],
+  },
+  footer: {
+    navigationLabel: "Rodapé",
+    logoAlt: "Púcara e Brasa",
+    title: "Visite-nos",
+    location: "Junto ao Mosteiro de Alcobaça",
+    map: "https://www.google.com/maps/search/?api=1&query=Mosteiro+de+Alcoba%C3%A7a",
+    hours: [
+      "Terça a domingo",
+      "12:00 às 15:00 e 19:00 às 22:00",
+      "Fechado à segunda",
+    ],
+    sentence:
+      "O barro leva a manhã inteira. A brasa, poucos minutos. A mesa é a mesma.",
+    copyright: "© 2026 Púcara e Brasa. Restaurante fictício.",
+    credit: "Site criado por Henrique Fialho",
+  },
+  bookingBar: {
+    book: "Reservar mesa",
+    seeMenu: "Ver ementa",
+  },
 };

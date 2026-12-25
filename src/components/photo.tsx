@@ -5,6 +5,7 @@ const files = import.meta.glob<string>("../assets/images/*.{avif,jpg}", {
 });
 
 const dish = { widths: [480, 800, 1200], width: 1200, height: 1600 };
+const strip = { widths: [480, 800, 1200], width: 1200, height: 900 };
 const fire = { widths: [768, 1280, 1920], width: 1920, height: 1878 };
 
 const photos = {
@@ -18,6 +19,14 @@ const photos = {
   "pot-over-fire": fire,
   "grill-flames": fire,
   "dining-room": { widths: [768, 1280, 1920], width: 1920, height: 1440 },
+  "long-table": { widths: [480, 800, 1200], width: 1200, height: 1200 },
+  "embers-background": { widths: [1600], width: 1600, height: 1067 },
+  mackerel: strip,
+  wine: strip,
+  bread: strip,
+  potatoes: strip,
+  embers: strip,
+  garlic: strip,
 };
 
 export type PhotoName = keyof typeof photos;
