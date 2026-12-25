@@ -182,7 +182,7 @@ The names become classes: `bg-night`, `text-clay`, `text-hero`, `font-display`, 
 
 ### Button
 
-At least 54px tall, 28px of side padding, `rounded-control`.
+At least 54px tall, 28px of side padding, a little less on phones narrower than 390px, `rounded-control`.
 
 | Kind | Look | Hover | Keyboard focus |
 | --- | --- | --- | --- |
@@ -202,7 +202,7 @@ A circular drawing in fine clay lines, with twelve petals, inspired by gothic ch
 
 ### Dish carousel
 
-A list that scrolls sideways, with `scroll-snap`. Name and price are always visible at the bottom of each photo, over a dark gradient. With a mouse, the description rises when the pointer is over the photo or the photo has focus. On touch screens, the description is always visible.
+A list that scrolls sideways, with `scroll-snap`. Name and price are always visible at the bottom of each photo, over a dark gradient. With a mouse, the description rises when the pointer is over the photo. The whole carousel receives keyboard focus once, and every description is visible while it has focus. On touch screens, the description is always visible.
 
 ### Time line
 

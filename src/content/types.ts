@@ -13,6 +13,17 @@ export type Dish = {
 
 export type HouseDish = Dish & { photo: DishPhoto };
 
+export type Fire = {
+  title: string;
+  text: string;
+  photoAlt: string;
+};
+
+export type MenuGroup = {
+  title: string;
+  dishes: Dish[];
+};
+
 export type Content = {
   formatPrice: (euros: number) => string;
   header: {
@@ -35,5 +46,21 @@ export type Content = {
     previous: string;
     next: string;
     dishes: HouseDish[];
+  };
+  twoFires: {
+    label: string;
+    slow: string;
+    fast: string;
+    clayPot: Fire;
+    grill: Fire;
+  };
+  menu: {
+    title: string;
+    groups: MenuGroup[];
+  };
+  house: {
+    title: string;
+    text: string;
+    photoAlt: string;
   };
 };
