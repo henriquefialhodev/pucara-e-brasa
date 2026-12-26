@@ -2,6 +2,14 @@
 @import "@fontsource-variable/noto-serif-display/standard.css";
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 
+/* Georgia at the width of the titles, so they do not jump when the font
+   arrives. */
+@font-face {
+  font-family: "Noto Serif Display Fallback";
+  src: local("Georgia");
+  size-adjust: 80%;
+}
+
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -22,7 +30,8 @@
   --color-ember-bright: #ff8248;
   --color-error: #ff9a6b;
 
-  --font-display: "Noto Serif Display Variable", Georgia, serif;
+  --font-display:
+    "Noto Serif Display Variable", "Noto Serif Display Fallback", serif;
   --font-display--font-variation-settings: "wdth" 62.5;
   --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
 

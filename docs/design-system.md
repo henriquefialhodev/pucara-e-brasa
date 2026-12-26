@@ -59,7 +59,7 @@ These go in `src/index.css`. The first lines remove the default colours, fonts, 
   --color-ember-bright: #ff8248;
   --color-error: #ff9a6b;
 
-  --font-display: "Noto Serif Display Variable", Georgia, serif;
+  --font-display: "Noto Serif Display Variable", "Noto Serif Display Fallback", serif;
   --font-display--font-variation-settings: "wdth" 62.5;
   --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
 
@@ -154,6 +154,7 @@ The names become classes: `bg-night`, `text-clay`, `text-hero`, `font-display`, 
 | Help in the form | Body 400 | `text-help` |
 
 - Display is Noto Serif Display at its narrowest width, 62.5%. Body is Hanken Grotesk.
+- While Noto Serif Display loads, the titles use "Noto Serif Display Fallback": Georgia at 80% of its size, declared with `@font-face` in `src/index.css`. It takes the same width, so nothing jumps when the font arrives.
 - Titles have letter spacing of -0.005em and `text-wrap: balance`.
 - Prices use `tabular-nums`, so they line up. The confirmation uses `lining-nums`.
 - Keep price and euro sign together with a non-breaking space.
