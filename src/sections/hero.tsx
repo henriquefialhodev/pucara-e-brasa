@@ -2,6 +2,11 @@ import { ButtonLink } from "../components/button-link";
 import { Photo } from "../components/photo";
 import type { Content } from "../content/types";
 
+// Hides the text while it rises. The padding leaves room for the comma and the
+// serifs, and the negative margin gives that room back to the layout.
+const titleHalfClass =
+  "-my-[0.15em] block overflow-hidden py-[0.15em] whitespace-nowrap lg:-mx-[0.05em] lg:inline-block lg:px-[0.05em] lg:align-top";
+
 export function Hero({ content }: { content: Content["hero"] }) {
   const [firstHalf, secondHalf] = content.title;
 
@@ -13,7 +18,7 @@ export function Hero({ content }: { content: Content["hero"] }) {
           alternative={{ name: "hero-portrait", media: "(width < 40rem)" }}
           alt={content.photoAlt}
           sizes="100vw"
-          className="object-bottom"
+          className="opening-photo object-bottom"
           priority
         />
       </div>
@@ -22,13 +27,17 @@ export function Hero({ content }: { content: Content["hero"] }) {
 
       <div className="flex flex-col items-center gap-5.5 px-gutter pt-[clamp(1.875rem,3.6vw,3.25rem)]">
         <h1 className="title text-hero lg:text-hero-wide">
-          <span className="block whitespace-nowrap lg:inline">{firstHalf}</span>{" "}
-          <span className="block whitespace-nowrap lg:inline">
-            {secondHalf}
+          <span className={titleHalfClass}>
+            <span className="opening-title block">{firstHalf}</span>
+          </span>{" "}
+          <span className={titleHalfClass}>
+            <span className="opening-title block [--delay:0.72s]">
+              {secondHalf}
+            </span>
           </span>
         </h1>
-        <p className="text-lead">{content.sentence}</p>
-        <div className="flex flex-wrap justify-center gap-3">
+        <p className="opening-fade text-lead">{content.sentence}</p>
+        <div className="opening-fade flex flex-wrap justify-center gap-3">
           <ButtonLink href="#booking" look="main">
             {content.book}
           </ButtonLink>
@@ -37,7 +46,7 @@ export function Hero({ content }: { content: Content["hero"] }) {
           </ButtonLink>
         </div>
       </div>
-      <p className="mt-auto px-gutter pt-7 pb-10 text-sm lg:pb-7">
+      <p className="opening-fade mt-auto px-gutter pt-7 pb-10 text-sm lg:pb-7">
         {content.note}
       </p>
     </section>

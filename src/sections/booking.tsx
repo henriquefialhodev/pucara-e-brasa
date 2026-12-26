@@ -20,11 +20,18 @@ export function Booking({ content, form }: BookingProps) {
         <div className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-night to-transparent" />
       </div>
       <div className="mx-auto max-w-page px-gutter">
-        <h2 id="booking-title" className="title max-w-[8em] text-section">
+        <h2
+          id="booking-title"
+          data-reveal="rise"
+          className="title max-w-[8em] text-section"
+        >
           {content.title}
         </h2>
         <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-[clamp(1.25rem,3.4vw,3rem)] lg:grid-cols-2">
-          <div className="relative flex min-h-75 items-end overflow-hidden rounded-panel lg:min-h-120">
+          <div
+            data-reveal="rise"
+            className="relative flex min-h-75 items-end overflow-hidden rounded-panel lg:min-h-120"
+          >
             <div className="absolute inset-0">
               <Photo
                 name="long-table"
@@ -40,7 +47,9 @@ export function Booking({ content, form }: BookingProps) {
               <p className="mt-3">{content.photoText}</p>
             </div>
           </div>
-          <BookingForm content={form} />
+          <div data-reveal="rise" className="grid [--delay:0.12s]">
+            <BookingForm content={form} />
+          </div>
         </div>
       </div>
     </section>

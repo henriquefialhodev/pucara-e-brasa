@@ -48,7 +48,11 @@ export function HouseDishes({ content, formatPrice }: HouseDishesProps) {
   return (
     <section aria-labelledby="house-dishes-title" className="py-section">
       <div className="mx-auto mb-11 flex max-w-page items-end justify-between gap-6 px-gutter">
-        <h2 id="house-dishes-title" className="title text-section">
+        <h2
+          id="house-dishes-title"
+          data-reveal="rise"
+          className="title text-section"
+        >
           {content.title}
         </h2>
         <div className="hidden gap-2.5 lg:flex">
@@ -75,6 +79,7 @@ export function HouseDishes({ content, formatPrice }: HouseDishesProps) {
       <ul
         ref={listRef}
         aria-labelledby="house-dishes-title"
+        data-reveal="rise"
         // Safari does not let the keyboard reach a scrolling area without this.
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}

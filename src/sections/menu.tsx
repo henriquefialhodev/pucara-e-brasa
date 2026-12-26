@@ -19,14 +19,20 @@ export function Menu({ content, formatPrice }: MenuProps) {
       <div className="mx-auto max-w-page px-gutter">
         <SectionTitle id="menu-title">{content.title}</SectionTitle>
         <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-12 items-center">
-          <div className="col-span-full row-start-1 h-85 lg:col-start-1 lg:col-end-6 lg:h-160">
+          <div
+            data-reveal="uncover"
+            className="col-span-full row-start-1 h-85 overflow-hidden lg:col-start-1 lg:col-end-6 lg:h-160"
+          >
             <Photo
               name="octopus"
               alt=""
               sizes="(width >= 60rem) max(38vw, 30rem), 100vw"
             />
           </div>
-          <div className="relative col-span-full row-start-2 -mt-14 bg-coal p-3.5 lg:col-start-5 lg:col-end-13 lg:row-start-1 lg:mt-0">
+          <div
+            data-reveal="rise"
+            className="relative col-span-full row-start-2 -mt-14 bg-coal p-3.5 lg:col-start-5 lg:col-end-13 lg:row-start-1 lg:mt-0"
+          >
             <div className="grid gap-x-[clamp(1.75rem,4vw,4rem)] gap-y-10 border border-clay/30 px-4 py-6 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:p-[clamp(1.5rem,3.4vw,3.25rem)]">
               {content.groups.map((group) => (
                 <DishGroup

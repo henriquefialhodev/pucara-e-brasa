@@ -7,7 +7,7 @@ const linkClass = "min-h-11 items-center text-sm font-semibold hover:text-clay";
 export function SiteHeader({ content }: { content: Content["header"] }) {
   return (
     <header id="top" className="absolute inset-x-0 top-0 z-10">
-      <div className="mx-auto max-w-page px-gutter">
+      <div className="opening-fade mx-auto max-w-page px-gutter">
         <div className="grid h-21 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3.5 border-b border-clay/30 lg:h-22 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           <nav
             aria-label={content.navigationLabel}

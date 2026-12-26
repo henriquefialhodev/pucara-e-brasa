@@ -79,6 +79,10 @@
   html {
     color-scheme: dark;
 
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+
     /* Keeps the focused element above the booking bar on small screens. */
     @media (width < 60rem) {
       scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
@@ -100,6 +104,138 @@
   :focus-visible {
     outline: 3px solid var(--color-ash);
     outline-offset: 3px;
+  }
+}
+
+/* Starting states of what appears on scroll. use-reveal.ts adds "js" and
+   "data-seen". Without the script, or on paper, everything is visible. */
+@layer components {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .js [data-reveal~="rise"] {
+      /* The keyboard can reach something before enough of it is on screen. */
+      &:not([data-seen], :focus-within) {
+        opacity: 0;
+        transform: translateY(2.125rem);
+      }
+
+      &[data-seen] {
+        transition:
+          opacity 0.9s ease var(--delay, 0s),
+          transform 1.1s var(--ease-fire) var(--delay, 0s);
+      }
+    }
+
+    .js [data-reveal~="lines"],
+    .js [data-reveal~="frame"] {
+      &::before,
+      &::after {
+        transform-origin: left;
+      }
+
+      &:not([data-seen])::before,
+      &:not([data-seen])::after {
+        scale: 0 1;
+      }
+
+      &[data-seen]::before,
+      &[data-seen]::after {
+        transition: scale 1.1s var(--ease-fire) 0.3s;
+      }
+    }
+
+    .js [data-reveal~="lines"]::before {
+      transform-origin: right;
+    }
+
+    .js [data-reveal~="frame"] {
+      &::before {
+        transform-origin: top;
+      }
+
+      &:not([data-seen])::before {
+        scale: 1 0;
+      }
+    }
+
+    /* The photo is clipped and not its box, because a clipped box may never
+       be reported as visible. */
+    .js [data-reveal~="uncover"] {
+      &:not([data-seen]) img {
+        clip-path: inset(100% 0 0);
+        scale: 1.15;
+      }
+
+      &[data-seen] img {
+        clip-path: inset(0);
+        transition:
+          clip-path 1.3s var(--ease-fire),
+          scale 1.3s var(--ease-fire);
+      }
+    }
+  }
+}
+
+/* The opening of the page. CSS only, so it starts with the first paint. */
+@utility opening-photo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: light-up 2.2s var(--ease-fire) backwards;
+  }
+}
+
+@utility opening-title {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise-from-edge 1.1s var(--ease-fire) var(--delay, 0.55s)
+      backwards;
+  }
+}
+
+@utility opening-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 1s ease 1.15s backwards;
+  }
+}
+
+@utility opening-flame {
+  transform-box: fill-box;
+  transform-origin: bottom;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: grow-flame 0.9s var(--ease-fire) 1.3s backwards;
+  }
+}
+
+@keyframes light-up {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: brightness(0.2);
+  }
+
+  55% {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes rise-from-edge {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes grow-flame {
+  from {
+    transform: scale(0.7, 0);
+  }
+
+  60% {
+    transform: scale(0.96, 1.12);
   }
 }
 

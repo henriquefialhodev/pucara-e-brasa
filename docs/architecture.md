@@ -116,7 +116,7 @@ Anything that depends on the date cannot be decided during the build, because th
 ## Movement
 
 - Nothing is hidden in the generated HTML. The opening of the page uses CSS animations only, so it starts with the first paint and does not wait for JavaScript.
-- For the rest, `entry-client.tsx` adds the class `js` to `html`, and only then do the starting states apply. Anything already on the screen at that moment is marked as seen first, so nothing appears, disappears and appears again.
+- For the rest, `use-reveal.ts` adds the class `js` to `html`, and only then do the starting states apply. It runs after React has started, so nothing stays hidden if the script fails. Anything already on the screen at that moment is marked as seen first, so nothing appears, disappears and appears again.
 - `use-reveal.ts` uses one `IntersectionObserver` for the whole page and stops watching each element after the first time.
 - The two fires section is 280% of the screen height, with a stage inside that uses `position: sticky`. `use-scroll-progress.ts` writes the progress to the CSS variable `--progress`, through a ref, at most once per frame. It must not use React state, because that would draw the section again on every scroll step.
 - The carousel is a native horizontal scroller with `scroll-snap`. The arrows call `scrollBy`. Touch and trackpad work without extra code. The list has `tabIndex={0}`, because Safari does not let the keyboard reach a scrolling area without it.
