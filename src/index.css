@@ -248,6 +248,23 @@
   }
 }
 
+/* The two fires can stay on the screen while the page scrolls: with script,
+   with motion, and on a screen tall enough for the text. */
+@custom-variant can-pin {
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    @slot;
+  }
+}
+
+/* The same, once React is running. If the script fails, both fires are there. */
+@custom-variant pinned {
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .js & {
+      @slot;
+    }
+  }
+}
+
 @custom-variant can-hover {
   @media (hover: hover) {
     @slot;
