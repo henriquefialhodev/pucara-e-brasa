@@ -1,4 +1,5 @@
 import type { Content } from "../content/types";
+import { useReveal } from "../hooks/use-reveal";
 import { Booking } from "../sections/booking";
 import { BookingBar } from "../sections/booking-bar";
 import { Hero } from "../sections/hero";
@@ -11,6 +12,8 @@ import { SiteHeader } from "../sections/site-header";
 import { TwoFires } from "../sections/two-fires";
 
 export function Home({ content }: { content: Content }) {
+  useReveal();
+
   return (
     <>
       <SiteHeader content={content.header} />
