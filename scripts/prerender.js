@@ -1,8 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { render } from "../dist-server/entry-server.js";
 
-const files = ["index.html"];
-const emptyRoot = /(<div id="root"[^>]*>)(<\/div>)/;
+const files = ["index.html", "en/index.html", "404.html"];
+const emptyRoot =
+  /(<div id="root" data-language="([\w-]+)" data-page="([\w-]+)">)(<\/div>)/;
 
 for (const file of files) {
   const path = new URL(`../dist/${file}`, import.meta.url);
@@ -15,6 +16,10 @@ for (const file of files) {
 
   await writeFile(
     path,
-    html.replace(emptyRoot, (_match, open, close) => open + render() + close),
+    html.replace(
+      emptyRoot,
+      (_match, open, language, page, close) =>
+        open + render(language, page) + close,
+    ),
   );
 }

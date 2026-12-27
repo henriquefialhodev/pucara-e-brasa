@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { en } from "../content/en";
 import { pt } from "../content/pt";
 import { BookingForm } from "./booking-form";
 
@@ -156,4 +157,19 @@ test("going back to change keeps everything filled in", async () => {
   expect(phoneField().value).toBe("+44 7911 123456");
   screen.getByDisplayValue("Perto da grelha");
   screen.getByDisplayValue("Nozes");
+});
+
+test("the English form has its own confirmation", async () => {
+  vi.setSystemTime("2026-03-11T10:00:00Z");
+  render(<BookingForm content={en.bookingForm} />);
+  const user = userEvent.setup();
+
+  await user.selectOptions(screen.getByLabelText("People"), "More than 8");
+  await user.type(screen.getByLabelText("Name"), "Marta Sousa");
+  await user.type(screen.getByLabelText("Mobile number"), "+44 7911 123456");
+  await user.click(screen.getByRole("button", { name: "Request table" }));
+
+  screen.getByRole("heading", {
+    name: "Table for more than 8, Thursday at 20:00",
+  });
 });

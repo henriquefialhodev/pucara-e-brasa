@@ -50,6 +50,14 @@ const appleTart: HouseDish = {
   },
 };
 
+// Only in Portuguese, with a link to the English page.
+export const notFound = {
+  title: "Esta página já arrefeceu",
+  text: "O endereço não existe ou mudou.",
+  home: "Voltar ao início",
+  english: "English version",
+};
+
 const longWeekday = new Intl.DateTimeFormat("pt-PT", {
   weekday: "long",
   timeZone: "UTC",
