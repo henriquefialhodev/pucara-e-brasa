@@ -108,6 +108,7 @@ vite.config.ts
 - The first `vite build` takes the three HTML files as entries, in `build.rolldownOptions.input`.
 - The second one builds `entry-server.tsx`, which uses `renderToString`.
 - `prerender.js` places the result inside `#root` of each file in `dist/`. It must stop with an error if it does not find `#root`.
+- Each HTML file asks for the font of the titles with `rel="preload"`. Without it, the browser only finds the font after reading the CSS, and on a slow connection it arrives after the photos. The build replaces the path with the final file name.
 - Set `build.assetsInlineLimit` to 0. Otherwise small files become `data:` addresses, which the security policy blocks.
 - `netlify.toml` sets the build command to `npm run build` and the publish directory to `dist`.
 

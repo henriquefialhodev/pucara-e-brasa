@@ -12,6 +12,14 @@
       content="Clay-pot cooking and a charcoal grill in Alcobaça, Portugal. See the menu, prices and opening hours. Fictional restaurant."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Without this, the titles are the last thing to get their font. -->
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/noto-serif-display/files/noto-serif-display-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
     <div id="root" data-language="en" data-page="home"></div>
