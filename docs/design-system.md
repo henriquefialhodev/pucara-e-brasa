@@ -270,6 +270,7 @@ It should feel like a fire being lit: it starts slowly, glows, then stays still.
 | Booking bar | Slides up in 0.3s |
 
 - In the two fires, the first and last 12% of the scroll do nothing, so both photos have time to be seen. The movement in between starts and ends slowly.
+- On screens shorter than 480px, such as a phone on its side, the two fires use the still version, because the text does not fit over the photo.
 - Use `ease-fire` for everything that enters.
 - Only animate `transform`, `opacity` and `clip-path`. The short glow when the page opens is the only exception.
 - A photo with `clip-path` may not be detected when it enters the screen. Watch the element around it.
