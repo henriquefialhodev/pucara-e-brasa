@@ -2,6 +2,8 @@
 
 Website for a fictional restaurant in Alcobaça, Portugal, in Portuguese and English.
 
+Online in [Portuguese](https://pucara-e-brasa.netlify.app/) and in [English](https://pucara-e-brasa.netlify.app/en/).
+
 A púcara is a clay pot, for slow cooking. Brasa is the ember, for fast grilling. The whole site follows that idea: the logo is a pot with a fire inside, the menu is divided the same way, and one section makes it move, with a flame that travels from "slow" to "fast" while the pot gives way to the grill.
 
 ![First screen on a computer: the title "Two fires, one table" over a beef chop on the grill](docs/screenshots/desktop.jpg)
