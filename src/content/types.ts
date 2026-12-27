@@ -83,6 +83,8 @@ export type Content = {
   };
   photoStrip: {
     label: string;
+    stop: string;
+    resume: string;
     photos: ContentPhoto[];
   };
   footer: {

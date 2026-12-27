@@ -199,6 +199,8 @@ export const pt: Content = {
   },
   photoStrip: {
     label: "Fotografias da cozinha",
+    stop: "Parar",
+    resume: "Continuar",
     photos: [
       { name: "mackerel", alt: "Cavalas a grelhar sobre as brasas" },
       { name: "wine", alt: "Vinho tinto a rodar no copo" },
