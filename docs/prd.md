@@ -91,5 +91,4 @@ The booking form works on the screen only. A real client would need somewhere to
 
 | Question | Who decides | Needed before |
 | --- | --- | --- |
-| Netlify address of the site | Me | Canonical, language and sharing links |
 | Address of my portfolio | Me | Linking my name in the footer |

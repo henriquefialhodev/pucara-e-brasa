@@ -27,6 +27,7 @@ en/index.html               English page
 public/
   _headers                  HTTP headers for Netlify
   favicon.svg
+  sharing-image.jpg         Shown when someone shares the link
 scripts/
   prerender.js              Writes the generated HTML into dist/
 src/
@@ -90,7 +91,8 @@ vite.config.ts
 - Each HTML file has its own title and description, taken from `docs/content.md`, and an empty `<div id="root" data-language="pt" data-page="home">`.
 - `entry-client.tsx` reads those two attributes. It uses `hydrateRoot` when the HTML is already there, and `createRoot` in development.
 - The language link is a normal link to another page, with its own `lang` and `hreflang`.
-- After the first deploy, when the address is known, add `canonical`, `alternate`, and the Open Graph title, description and image. The image is what WhatsApp shows when I send the link: the hero photo with the logo, 1200 by 630.
+- The Portuguese and English pages have `canonical`, `alternate` for each language, and the Open Graph title, description and image. These need the full address, which is written in both HTML files and has to change there if the site moves.
+- `sharing-image.jpg` is what WhatsApp shows when I send the link: the hero photo with the logo, 1200 by 630. It is in `public/` so its address never changes.
 
 ## Build
 
