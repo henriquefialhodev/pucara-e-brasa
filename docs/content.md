@@ -85,14 +85,14 @@ Section title: **Ementa** / **Menu**
 | --- | --- | --- | --- | --- |
 | Costeleta de novilho | Na tábua, com sal grosso e grelos. | Beef rib chop | On the board, with coarse salt and turnip greens. | 19 € |
 | Polvo na brasa | Com puré de batata e maionese de alho. | Grilled octopus | With mashed potato and garlic mayonnaise. | 19 € |
-| Cogumelos na brasa | Com migas de broa e couve. Vegetariano. | Grilled mushrooms | With cornbread and cabbage migas. Vegetarian. | 13 € |
+| Cogumelos na brasa | Com migas de broa e couve. Vegetariano. | Grilled mushrooms | With cornbread crumbs and cabbage. Vegetarian. | 13 € |
 
 ### Para acabar / To finish
 
 | Portuguese | Description | English | Description | Price |
 | --- | --- | --- | --- | --- |
 | Tarte de maçã | Morna, com gelado de nata. | Apple tart | Warm, with cream ice cream. | 5 € |
-| Leite-creme | Queimado na hora. | Leite-creme | Portuguese custard with a burnt sugar top. | 4 € |
+| Leite-creme | Queimado na hora. | Burnt sugar custard | Caramelised to order. | 4 € |
 
 On the English page, prices are written €5 and €14.
 
@@ -128,7 +128,8 @@ On the English page, prices are written €5 and €14.
 | Name | Nome | Name |
 | Name, example | Ex.: Marta Sousa | E.g. Marta Sousa |
 | Phone | Telemóvel | Mobile number |
-| Phone, example | 9 algarismos | With country code, starting with + |
+| Phone, example | 9 algarismos | (none) |
+| Phone, help | (none) | With country code, starting with + |
 | Requests | Alergias ou pedidos (opcional) | Allergies or requests (optional) |
 | Requests, example | Alergias, aniversários, grupos grandes… | Allergies, birthdays, large groups… |
 | Button | Pedir mesa | Request table |

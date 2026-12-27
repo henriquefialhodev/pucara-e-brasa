@@ -77,7 +77,7 @@ export type Content = {
     people: { label: string; options: string[] };
     seating: { label: string; options: string[] };
     name: { label: string; example: string };
-    phone: { label: string; example: string };
+    phone: { label: string; example?: string; help?: string };
     requests: { label: string; example: string };
     submit: string;
     note: string;
