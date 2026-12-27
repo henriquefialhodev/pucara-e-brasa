@@ -104,15 +104,22 @@ function DishCard({ dish, price }: { dish: HouseDish; price: string }) {
         name={dish.photo.name}
         alt={dish.photo.alt}
         sizes="(width >= 60rem) min(27vw, 390px), min(74vw, 340px)"
+        className="ease-fire motion-safe:transition motion-safe:duration-900 motion-safe:group-hover/dish:scale-105"
       />
-      <div className="absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 gap-y-1.5 bg-linear-to-t from-night/95 from-15% via-night/80 via-55% to-transparent p-6.5 pt-32">
-        <h3 className="font-display text-card font-medium">{dish.name}</h3>
-        <p className="text-dish font-semibold whitespace-nowrap tabular-nums">
-          {price}
-        </p>
-        <div className="col-span-2 grid can-hover:grid-rows-[0fr] can-hover:opacity-0 can-hover:group-hover/dish:grid-rows-[1fr] can-hover:group-hover/dish:opacity-100 can-hover:group-focus-visible/list:grid-rows-[1fr] can-hover:group-focus-visible/list:opacity-100">
-          <p className="overflow-hidden text-sm">{dish.description}</p>
+      {/* Only as tall as the description and its padding. The name sits on top
+          of it, so when this goes down, the name goes down by the same. */}
+      <div className="absolute inset-x-0 bottom-0 isolate px-6.5 pb-6.5 ease-fire can-hover:translate-y-[calc(100%-1.625rem)] can-hover:group-hover/dish:translate-y-0 can-hover:group-focus-visible/list:translate-y-0 motion-safe:transition motion-safe:duration-500">
+        <div className="absolute inset-x-0 bottom-full grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 px-6.5 pt-32 pb-1.5">
+          {/* Goes on behind the description. The card cuts what is left over. */}
+          <div className="absolute inset-x-0 top-0 -bottom-60 -z-10 bg-linear-to-b from-transparent via-night/80 via-[6rem] to-night/95 to-[11.5rem]" />
+          <h3 className="font-display text-card font-medium">{dish.name}</h3>
+          <p className="text-dish font-semibold whitespace-nowrap tabular-nums">
+            {price}
+          </p>
         </div>
+        <p className="text-sm can-hover:opacity-0 can-hover:group-hover/dish:opacity-100 can-hover:group-focus-visible/list:opacity-100 motion-safe:transition-opacity motion-safe:duration-500">
+          {dish.description}
+        </p>
       </div>
     </li>
   );
