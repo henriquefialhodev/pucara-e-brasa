@@ -11,7 +11,10 @@ export function Hero({ content }: { content: Content["hero"] }) {
   const [firstHalf, secondHalf] = content.title;
 
   return (
-    <section className="relative isolate flex min-h-[min(48.75rem,100svh)] flex-col overflow-hidden pt-21 text-center lg:min-h-[min(58.75rem,100svh)] lg:pt-22">
+    <section
+      id="hero"
+      className="relative isolate flex min-h-[min(48.75rem,100svh)] flex-col overflow-hidden pt-21 text-center lg:min-h-[min(58.75rem,100svh)] lg:pt-22"
+    >
       <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 mask-t-from-66% mask-t-to-100% lg:h-3/4">
         <Photo
           name="hero"
