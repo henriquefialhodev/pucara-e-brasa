@@ -50,6 +50,11 @@ const appleTart: HouseDish = {
   },
 };
 
+const longWeekday = new Intl.DateTimeFormat("pt-PT", {
+  weekday: "long",
+  timeZone: "UTC",
+});
+
 export const pt: Content = {
   // \u00a0 is a non-breaking space. It keeps the number and the sign together.
   formatPrice: (euros) => `${euros}\u00a0€`,
@@ -196,6 +201,25 @@ export const pt: Content = {
     },
     submit: "Pedir mesa",
     note: "Este restaurante é fictício. Nada do que escrever aqui é enviado.",
+    errors: {
+      noDay: "Escolha o dia.",
+      closedDay: "À segunda estamos fechados. Escolha outro dia.",
+      dayOutOfRange: "Escolha um dia nos próximos dois meses.",
+      noTimesLeft: "Hoje já não temos mesas. Escolha outro dia.",
+      noName: "Escreva o seu nome.",
+      noPhone: "Escreva o seu número.",
+      phoneTooShort: "Faltam números. São 9 no total.",
+      invalidPhone: "Confirme o número. Se for de outro país, comece por +.",
+    },
+    confirmation: {
+      title: ({ people, day, time }) => {
+        // "sexta-feira" becomes "sexta".
+        const [weekday] = longWeekday.format(new Date(day)).split("-");
+        return `Mesa para ${people > 8 ? "mais de 8" : people}, ${weekday} às ${time}`;
+      },
+      text: "Num restaurante verdadeiro, recebia agora a confirmação no telemóvel. Aqui nada foi enviado, porque a Púcara e Brasa não existe.",
+      change: "Mudar o pedido",
+    },
   },
   photoStrip: {
     label: "Fotografias da cozinha",

@@ -1,26 +1,10 @@
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5 lg:gap-3.5">
-      <svg
-        className="h-8.5 w-9 shrink-0 lg:h-11 lg:w-11.5"
-        viewBox="12 10 88 84"
-        aria-hidden="true"
-      >
-        <path
-          className="fill-none stroke-ash"
-          strokeWidth="7"
-          strokeLinecap="round"
-          d="M68 27.5C82 19.5 96.5 28 95.5 43C94.9 51.5 89 57 82 60"
-        />
-        <path
-          className="fill-ash"
-          d="M31 14H69C71.2 14 72 15.4 71.6 17.2C71 20 68.6 21.6 67.4 24.4C66.6 26.6 67.6 28.4 70 30.4C79.6 38 86 47.4 86 59C86 73 78 83.4 68.6 88.4C66.8 89.4 65 90 62.6 90H37.4C35 90 33.2 89.4 31.4 88.4C22 83.4 14 73 14 59C14 47.4 20.4 38 30 30.4C32.4 28.4 33.4 26.6 32.6 24.4C31.4 21.6 29 20 28.4 17.2C28 15.4 28.8 14 31 14Z"
-        />
-        <path
-          className="opening-flame fill-ember"
-          d="M56 30C57.5 40.5 70.5 47.5 70.5 63.5C70.5 75.5 61.8 83 50.8 83C39.6 83 31 75.6 31 64.5C31 56.5 35.800 51.500 38 44.5C41.6 47.2 43.6 50.2 44.6 54C50.800 48.500 55 40.500 56 30Z"
-        />
-      </svg>
+      <LogoSymbol
+        className="h-8.5 w-9 lg:h-11 lg:w-11.5"
+        flameClassName="[--delay:1.3s] [--duration:0.9s]"
+      />
       <svg
         className="h-5 min-w-0 lg:h-7"
         viewBox="0 -4 744 105"
@@ -39,5 +23,32 @@ export function Logo() {
         />
       </svg>
     </span>
+  );
+}
+
+type LogoSymbolProps = { className: string; flameClassName: string };
+
+export function LogoSymbol({ className, flameClassName }: LogoSymbolProps) {
+  return (
+    <svg
+      className={`shrink-0 ${className}`}
+      viewBox="12 10 88 84"
+      aria-hidden="true"
+    >
+      <path
+        className="fill-none stroke-ash"
+        strokeWidth="7"
+        strokeLinecap="round"
+        d="M68 27.5C82 19.5 96.5 28 95.5 43C94.9 51.5 89 57 82 60"
+      />
+      <path
+        className="fill-ash"
+        d="M31 14H69C71.2 14 72 15.4 71.6 17.2C71 20 68.6 21.6 67.4 24.4C66.6 26.6 67.6 28.4 70 30.4C79.6 38 86 47.4 86 59C86 73 78 83.4 68.6 88.4C66.8 89.4 65 90 62.6 90H37.4C35 90 33.2 89.4 31.4 88.4C22 83.4 14 73 14 59C14 47.4 20.4 38 30 30.4C32.4 28.4 33.4 26.6 32.6 24.4C31.4 21.6 29 20 28.4 17.2C28 15.4 28.8 14 31 14Z"
+      />
+      <path
+        className={`growing-flame fill-ember ${flameClassName}`}
+        d="M56 30C57.5 40.5 70.5 47.5 70.5 63.5C70.5 75.5 61.8 83 50.8 83C39.6 83 31 75.6 31 64.5C31 56.5 35.800 51.500 38 44.5C41.6 47.2 43.6 50.2 44.6 54C50.800 48.500 55 40.500 56 30Z"
+      />
+    </svg>
   );
 }
