@@ -204,12 +204,14 @@
   }
 }
 
-@utility opening-flame {
+/* Starts at once and takes 0.8s, unless --delay and --duration say otherwise. */
+@utility growing-flame {
   transform-box: fill-box;
   transform-origin: bottom;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: grow-flame 0.9s var(--ease-fire) 1.3s backwards;
+    animation: grow-flame var(--duration, 0.8s) var(--ease-fire)
+      var(--delay, 0s) backwards;
   }
 }
 
