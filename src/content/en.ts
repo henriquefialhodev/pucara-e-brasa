@@ -126,7 +126,7 @@ export const en: Content = {
           grilledOctopus,
           {
             name: "Grilled mushrooms",
-            description: "With cornbread and cabbage migas. Vegetarian.",
+            description: "With cornbread crumbs and cabbage. Vegetarian.",
             price: 13,
           },
         ],
@@ -136,8 +136,8 @@ export const en: Content = {
         dishes: [
           appleTart,
           {
-            name: "Leite-creme",
-            description: "Portuguese custard with a burnt sugar top.",
+            name: "Burnt sugar custard",
+            description: "Caramelised to order.",
             price: 4,
           },
         ],
@@ -180,7 +180,7 @@ export const en: Content = {
     name: { label: "Name", example: "E.g. Marta Sousa" },
     phone: {
       label: "Mobile number",
-      example: "With country code, starting with +",
+      help: "With country code, starting with +",
     },
     requests: {
       label: "Allergies or requests (optional)",

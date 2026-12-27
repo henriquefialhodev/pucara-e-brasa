@@ -159,6 +159,19 @@ test("going back to change keeps everything filled in", async () => {
   screen.getByDisplayValue("Nozes");
 });
 
+test("the English form explains the phone number, also next to its error", async () => {
+  render(<BookingForm content={en.bookingForm} />);
+  const help = "With country code, starting with +";
+
+  screen.getByRole("textbox", { name: "Mobile number", description: help });
+  await userEvent.click(screen.getByRole("button", { name: "Request table" }));
+
+  screen.getByRole("textbox", {
+    name: "Mobile number",
+    description: `${help} Enter your number.`,
+  });
+});
+
 test("the English form has its own confirmation", async () => {
   vi.setSystemTime("2026-03-11T10:00:00Z");
   render(<BookingForm content={en.bookingForm} />);

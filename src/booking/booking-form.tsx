@@ -70,6 +70,12 @@ export function BookingForm({ content }: { content: Content["bookingForm"] }) {
   const dayError = errorOf("day");
   const nameError = errorOf("name");
   const phoneError = errorOf("phone");
+  const phoneDescription = [
+    content.phone.help && "booking-phone-help",
+    phoneError && "booking-phone-error",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const change = (change: Partial<BookingValues>) =>
     setChanges((previous) => ({ ...previous, ...change }));
@@ -208,6 +214,7 @@ export function BookingForm({ content }: { content: Content["bookingForm"] }) {
           <FormField
             id="booking-phone"
             label={content.phone.label}
+            help={content.phone.help}
             error={phoneError}
             className={oneColumn}
           >
@@ -220,7 +227,7 @@ export function BookingForm({ content }: { content: Content["bookingForm"] }) {
               value={values.phone}
               onChange={(event) => change({ phone: event.target.value })}
               aria-invalid={phoneError !== undefined}
-              aria-describedby={phoneError && "booking-phone-error"}
+              aria-describedby={phoneDescription || undefined}
               className={controlClass}
             />
           </FormField>
