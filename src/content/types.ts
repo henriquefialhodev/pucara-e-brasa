@@ -9,6 +9,7 @@ export type Dish = {
   name: string;
   description: string;
   price: number;
+  photo?: ContentPhoto;
 };
 
 export type HouseDish = Dish & { photo: ContentPhoto };

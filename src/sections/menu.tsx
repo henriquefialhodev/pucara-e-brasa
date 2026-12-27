@@ -1,4 +1,5 @@
-import { Photo } from "../components/photo";
+import { useState } from "react";
+import { Photo, type PhotoName } from "../components/photo";
 import { RoseWindow } from "../components/rose-window";
 import { SectionTitle } from "../components/section-title";
 import type { Content, MenuGroup } from "../content/types";
@@ -9,6 +10,12 @@ type MenuProps = {
 };
 
 export function Menu({ content, formatPrice }: MenuProps) {
+  const [shownPhoto, setShownPhoto] = useState<PhotoName>("octopus");
+
+  const photos = content.groups
+    .flatMap((group) => group.dishes)
+    .flatMap((dish) => (dish.photo ? [dish.photo.name] : []));
+
   return (
     <section
       id="menu"
@@ -21,13 +28,22 @@ export function Menu({ content, formatPrice }: MenuProps) {
         <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-12 items-center">
           <div
             data-reveal="uncover"
-            className="col-span-full row-start-1 h-85 overflow-hidden lg:col-start-1 lg:col-end-6 lg:h-160"
+            className="relative col-span-full row-start-1 h-85 overflow-hidden lg:col-start-1 lg:col-end-6 lg:h-160"
           >
-            <Photo
-              name="octopus"
-              alt=""
-              sizes="(width >= 60rem) max(38vw, 30rem), 100vw"
-            />
+            {photos.map((name) => (
+              <div
+                key={name}
+                // Without a mouse the other photos are never needed, and a
+                // hidden photo is not downloaded.
+                className={`absolute inset-0 motion-safe:transition-opacity motion-safe:duration-600 ${name === shownPhoto ? "" : "hidden opacity-0 can-hover:block"}`}
+              >
+                <Photo
+                  name={name}
+                  alt=""
+                  sizes="(width >= 60rem) max(38vw, 30rem), 100vw"
+                />
+              </div>
+            ))}
           </div>
           <div
             data-reveal="rise"
@@ -39,6 +55,7 @@ export function Menu({ content, formatPrice }: MenuProps) {
                   key={group.title}
                   group={group}
                   formatPrice={formatPrice}
+                  onShowPhoto={setShownPhoto}
                 />
               ))}
             </div>
@@ -52,9 +69,10 @@ export function Menu({ content, formatPrice }: MenuProps) {
 type DishGroupProps = {
   group: MenuGroup;
   formatPrice: Content["formatPrice"];
+  onShowPhoto: (name: PhotoName) => void;
 };
 
-function DishGroup({ group, formatPrice }: DishGroupProps) {
+function DishGroup({ group, formatPrice, onShowPhoto }: DishGroupProps) {
   return (
     <div>
       <h3 className="mb-2.5 font-display text-group font-medium text-clay">
@@ -64,9 +82,16 @@ function DishGroup({ group, formatPrice }: DishGroupProps) {
         {group.dishes.map((dish) => (
           <li
             key={dish.name}
-            className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-0.5 border-t border-clay/20 py-3.5"
+            onPointerEnter={(event) => {
+              if (dish.photo && event.pointerType === "mouse") {
+                onShowPhoto(dish.photo.name);
+              }
+            }}
+            className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-0.5 border-t border-clay/20 py-3.5 ${dish.photo ? "group/dish transition-colors hover:border-ember" : ""}`}
           >
-            <h4 className="text-dish font-semibold">{dish.name}</h4>
+            <h4 className="text-dish font-semibold group-hover/dish:text-clay">
+              {dish.name}
+            </h4>
             <p className="text-dish font-semibold whitespace-nowrap tabular-nums">
               {formatPrice(dish.price)}
             </p>
