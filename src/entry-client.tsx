@@ -8,9 +8,12 @@ if (!root) {
   throw new Error("The page has no #root element");
 }
 
+const { language, page } = root.dataset;
+const app = <App language={language} page={page} />;
+
 // The build fills #root with HTML. In development it is empty.
 if (root.hasChildNodes()) {
-  hydrateRoot(root, <App />);
+  hydrateRoot(root, app);
 } else {
-  createRoot(root).render(<App />);
+  createRoot(root).render(app);
 }
