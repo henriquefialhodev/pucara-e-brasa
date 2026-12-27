@@ -4,6 +4,7 @@ type FormFieldProps = {
   id: string;
   label: string;
   help?: string;
+  error?: string;
   className?: string;
   children: ReactNode;
 };
@@ -12,6 +13,7 @@ export function FormField({
   id,
   label,
   help,
+  error,
   className = "",
   children,
 }: FormFieldProps) {
@@ -24,6 +26,11 @@ export function FormField({
       {help && (
         <p id={`${id}-help`} className="text-help text-smoke">
           {help}
+        </p>
+      )}
+      {error && (
+        <p id={`${id}-error`} className="text-sm font-semibold text-error">
+          {error}
         </p>
       )}
     </div>

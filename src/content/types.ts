@@ -1,3 +1,4 @@
+import type { BookingError } from "../booking/validate-booking";
 import type { PhotoName } from "../components/photo";
 
 export type ContentPhoto = {
@@ -80,6 +81,12 @@ export type Content = {
     requests: { label: string; example: string };
     submit: string;
     note: string;
+    errors: Record<BookingError, string>;
+    confirmation: {
+      title: (booking: { people: number; day: string; time: string }) => string;
+      text: string;
+      change: string;
+    };
   };
   photoStrip: {
     label: string;
