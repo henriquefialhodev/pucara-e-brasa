@@ -14,7 +14,7 @@ A static site built with React. Netlify publishes ready-made HTML, CSS and JavaS
 | Lint and format | Oxlint and Prettier | Oxlint covers React and accessibility rules, and works with TypeScript 7 |
 | Hosting | Netlify | Free, HTTPS included |
 
-Node 22.12 or later. Commit `package-lock.json`, so every install gets the same versions.
+Node 22.22.2 or later, 24.15 or later, or any version from 26. The tests need these versions. Commit `package-lock.json`, so every install gets the same versions.
 
 React alone would send an empty page and draw it later on the phone. That is slower, and nothing shows if the script fails. For that reason the build also generates the HTML of each page, and React takes over once it loads.
 
