@@ -91,7 +91,7 @@ Section title: **Ementa** / **Menu**
 
 | Portuguese | Description | English | Description | Price |
 | --- | --- | --- | --- | --- |
-| Tarte de maçã | Morna, com gelado de nata. | Apple tart | Warm, with cream ice cream. | 5 € |
+| Tarte de maçã | Morna, com gelado de nata. | Apple tart | Warm, with sweet cream ice cream. | 5 € |
 | Leite-creme | Queimado na hora. | Burnt sugar custard | Caramelised to order. | 4 € |
 
 On the English page, prices are written €5 and €14.
@@ -211,7 +211,7 @@ Map link: `https://www.google.com/maps/search/?api=1&query=Mosteiro+de+Alcoba%C3
 | steak | Costeleta de novilho fatiada numa tábua de madeira | Sliced beef chop on a wooden board |
 | octopus | Polvo grelhado num prato de barro azul | Grilled octopus on a blue clay plate |
 | pork | Lombinhos de porco com pimento assado num prato de barro | Pork with roasted pepper on a clay plate |
-| apple-tart | Tarte de maçã com gelado de nata | Apple tart with cream ice cream |
+| apple-tart | Tarte de maçã com gelado de nata | Apple tart with sweet cream ice cream |
 | pot-over-fire | Panela ao lume, com as chamas a subir pelos lados | Pot over a fire, with flames rising around it |
 | grill-flames | Carne numa grelha, rodeada de chamas e fumo | Meat on a grill, surrounded by flames and smoke |
 | dining-room | Mesa posta junto à janela, com velas acesas ao fundo | Table set by the window, with lit candles in the background |

@@ -30,9 +30,9 @@ const porkWithPepper: HouseDish = {
 
 const appleTart: HouseDish = {
   name: "Apple tart",
-  description: "Warm, with cream ice cream.",
+  description: "Warm, with sweet cream ice cream.",
   price: 5,
-  photo: { name: "apple-tart", alt: "Apple tart with cream ice cream" },
+  photo: { name: "apple-tart", alt: "Apple tart with sweet cream ice cream" },
 };
 
 const longWeekday = new Intl.DateTimeFormat("en-GB", {
