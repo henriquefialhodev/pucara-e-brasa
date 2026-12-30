@@ -19,17 +19,21 @@ export function TwoFires({ content }: { content: Content["twoFires"] }) {
           <TimeLine />
           <p>{content.fast}</p>
         </div>
-        <div className="grid gap-1 lg:grid-cols-2 pinned:min-h-0 pinned:w-[200%] pinned:flex-1 pinned:translate-x-[calc(var(--progress,0)*-50%)] pinned:grid-cols-2 pinned:grid-rows-1 pinned:gap-0 pinned:will-change-[translate]">
-          <FirePhoto
-            fire={content.clayPot}
-            photo="pot-over-fire"
-            position="object-[50%_22%]"
-          />
-          <FirePhoto
-            fire={content.grill}
-            photo="grill-flames"
-            position="object-[50%_62%]"
-          />
+        {/* Cuts the photos, so they never go over the line when they move up. */}
+        <div className="pinned:min-h-0 pinned:flex-1 pinned:overflow-hidden">
+          {/* Upwards on phones, where the photos have to follow the finger. */}
+          <div className="grid gap-1 [--shift:calc(var(--progress,0)*-50%)] lg:grid-cols-2 pinned:h-[200%] pinned:translate-y-(--shift) pinned:grid-rows-2 pinned:gap-0 pinned:will-change-[translate] pinned:lg:h-full pinned:lg:w-[200%] pinned:lg:translate-x-(--shift) pinned:lg:translate-y-0 pinned:lg:grid-rows-1">
+            <FirePhoto
+              fire={content.clayPot}
+              photo="pot-over-fire"
+              position="object-[50%_22%]"
+            />
+            <FirePhoto
+              fire={content.grill}
+              photo="grill-flames"
+              position="object-[50%_62%]"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -63,8 +67,8 @@ type FirePhotoProps = {
 function FirePhoto({ fire, photo, position }: FirePhotoProps) {
   return (
     <article className="relative flex h-122.5 items-end overflow-hidden [--turn:0] even:[--turn:1] lg:h-[clamp(32.5rem,50vw,43.75rem)] pinned:h-full">
-      {/* Moves a little slower than its frame, and is wider so no edge shows. */}
-      <div className="absolute inset-0 pinned:-inset-x-[6%] pinned:translate-x-[calc((var(--progress,0)-var(--turn))*9%)]">
+      {/* Moves a little slower than its frame, and is larger so no edge shows. */}
+      <div className="absolute inset-0 [--shift:calc((var(--progress,0)-var(--turn))*9%)] pinned:-inset-y-[6%] pinned:translate-y-(--shift) pinned:lg:-inset-x-[6%] pinned:lg:inset-y-0 pinned:lg:translate-x-(--shift) pinned:lg:translate-y-0">
         <Photo
           name={photo}
           alt={fire.photoAlt}

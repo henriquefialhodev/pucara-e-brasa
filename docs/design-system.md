@@ -171,7 +171,7 @@ The names become classes: `bg-night`, `text-clay`, `text-hero`, `font-display`, 
 | Header | Logo on the left, two links on the right | Links on the left, logo in the centre, language and button on the right. A clay line below |
 | Hero | 780px tall or the screen height, whichever is smaller. Title on two lines. Photo in the lower two thirds | 940px tall or the screen height. Title on one line. Photo in the lower three quarters, fading into the page at the top |
 | House dishes | Photos of 74% of the width, 3:4. No arrows | Photos of 27% of the width, up to 390px, 3:4. Arrows at the right of the title |
-| Two fires, moving | The stage fills the screen. Line at the top, one photo at a time | Same |
+| Two fires, moving | The stage fills the screen. Line at the top, one photo at a time, the second one below the first | Same, with the second photo to the right of the first |
 | Two fires, still | One above the other, 490px tall | Side by side, half each, up to 700px tall |
 | Menu | Photo of 340px, with the card 56px over it. One column | Photo in columns 1 to 5 of 12, 640px tall. Card in columns 5 to 12, over it, with two columns |
 | The house | Photo of 350px with two lines, then the text | Photo in columns 1 to 7, 560px tall, with the two lines crossing at its top left corner. Text in columns 8 to 12 |
@@ -263,7 +263,7 @@ It should feel like a fire being lit: it starts slowly, glows, then stays still.
 | Lines, on scroll | The lines beside the menu title and around the house photo draw themselves in 1.1s |
 | Photos of the menu and the house, on scroll | Uncovered from bottom to top in 1.3s, while the photo goes from 15% larger to normal |
 | House dishes, with a mouse | The photo grows 5% in 0.9s and the description rises in 0.5s |
-| Two fires, on scroll | The stage stays still. The photos pass sideways, the flame travels along the line, and each photo moves a little slower than its frame |
+| Two fires, on scroll | The stage stays still. The photos pass sideways from `lg`, and upwards on smaller screens, so they follow the finger. The flame travels along the line, and each photo moves a little slower than its frame |
 | Menu, with a mouse | The photo changes with a fade of 0.6s |
 | Booking, when confirmed | The flame in the symbol grows from its base in 0.8s |
 | Photo strip | Moves from right to left, always at the same speed |
